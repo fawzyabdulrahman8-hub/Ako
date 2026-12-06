@@ -1,0 +1,314 @@
+/* ============================================================
+   PLAYLIST PAGE — "If My Heart Had a Soundtrack"
+   Layout: Spotify player (left)  |  vintage record-player scene (right)
+   Stacks vertically on small screens (record scene first, then player).
+
+   The record scene is drawn on a 540 × 585 design canvas. Everything inside
+   it is sized with calc(var(--p) * N), where N is a canvas unit, so the whole
+   scene scales smoothly to any column width without overlap or overflow.
+   ============================================================ */
+
+#playlist{
+  --dusty:#a65b76;
+  --dusty-deep:#85465e;
+  --gold:#c9a672;
+  --gold-deep:#a98650;
+  --ivory:#fffaf2;
+  --blush:#fbe3e8;
+  --shade:rgba(103,55,72,.22);
+  --gold-metal:linear-gradient(135deg,#f6e8c8 0%,#d3b27c 28%,#fbf0d4 50%,#b8935f 76%,#efdcae 100%);
+}
+
+/* ---------- Heading refinements (copy unchanged) ---------- */
+#playlist h2{text-shadow:0 1px 0 #fff8f0,0 8px 22px rgba(214,120,150,.22)}
+#playlist .song-script{
+  font:400 clamp(26px,2.6vw,34px)/1.3 'Pinyon Script',cursive;
+  text-align:center;margin:9px auto;color:var(--dusty-deep);
+  text-shadow:0 1px 0 rgba(255,250,243,.9);text-wrap:balance;
+}
+.song-divider{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--dusty);margin:12px auto 4px;font-size:20px}
+.song-divider:before,.song-divider:after{content:'';width:clamp(46px,9vw,92px);height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.song-divider:after{transform:scaleX(-1)}
+
+/* ---------- One shared romantic stage behind both halves ---------- */
+.soundtrack-layout{
+  position:relative;isolation:isolate;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);
+  align-items:center;gap:clamp(22px,3.4vw,52px);
+  max-width:1160px;width:100%;margin:22px auto 14px;
+  padding:clamp(24px,2.8vw,38px) clamp(18px,3vw,46px) clamp(26px,2.8vw,38px);
+  text-align:center;
+}
+.soundtrack-layout:before{
+  content:'';position:absolute;inset:0;z-index:-1;border-radius:36px;pointer-events:none;
+  background:
+    radial-gradient(ellipse 44% 62% at 74% 50%,rgba(255,229,176,.55),transparent 72%),
+    linear-gradient(160deg,rgba(255,251,244,.66),rgba(253,232,236,.36));
+  border:1px solid rgba(201,166,114,.5);
+  box-shadow:inset 0 0 0 7px rgba(255,250,243,.35),inset 0 0 0 8px rgba(201,166,114,.26),0 20px 44px rgba(133,70,94,.12);
+}
+.soundtrack-layout:after{
+  content:'\2661';position:absolute;left:50%;bottom:-15px;transform:translateX(-50%);
+  width:30px;height:30px;display:grid;place-items:center;border-radius:50%;
+  background:var(--ivory);border:1px solid var(--gold);color:var(--dusty);font-size:15px;
+  box-shadow:0 3px 8px rgba(133,70,94,.16);
+}
+
+/* ---------- LEFT: Spotify player ---------- */
+.song-player{display:flex;flex-direction:column;align-items:center;min-width:0}
+.spotify-frame{
+  position:relative;width:100%;max-width:480px;
+  padding:clamp(12px,1.6vw,17px);border-radius:30px;
+  border:1.5px solid transparent;
+  background:
+    linear-gradient(155deg,#fffdf8 0%,#fdeaee 55%,#f8d7df 100%) padding-box,
+    linear-gradient(135deg,#f6e8c8,#c9a672 26%,#fbefd0 50%,#b08c58 75%,#f1dfb5) border-box;
+  box-shadow:
+    0 1px 2px rgba(103,55,72,.18),
+    0 8px 16px rgba(103,55,72,.12),
+    0 26px 48px rgba(133,70,94,.18),
+    inset 0 1px 0 rgba(255,255,255,.9);
+}
+.spotify-frame:before{content:'';position:absolute;inset:6px;border-radius:24px;border:1px solid rgba(201,166,114,.55);pointer-events:none}
+.spotify-frame:after{
+  content:'\2661';position:absolute;z-index:2;left:50%;top:-16px;transform:translateX(-50%);
+  width:30px;height:30px;display:grid;place-items:center;border-radius:50%;
+  background:var(--ivory);border:1px solid var(--gold);color:var(--dusty);font-size:15px;
+  box-shadow:0 3px 8px rgba(133,70,94,.18);
+}
+.spotify-embed{
+  position:relative;border-radius:18px;overflow:hidden;min-height:var(--embed-h,440px);
+  background:linear-gradient(160deg,#fff6f1,#f8dbe2);
+  box-shadow:0 2px 8px rgba(60,30,42,.2),0 0 0 1px rgba(133,70,94,.14);
+}
+.spotify-embed iframe{display:block;width:100%;border:0;border-radius:18px;position:relative;z-index:1}
+#spotifyStatus{
+  position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);padding:0 28px;margin:0;
+  font:500 clamp(18px,2vw,22px)/1.4 var(--handwriting);color:var(--dusty-deep);text-align:center;
+}
+#spotifyStatus:empty{display:none}
+.song-player .song-script{margin:24px auto 2px;max-width:30ch}
+
+/* "Save our playlist" — dusty rose, never browser-blue */
+#playlist a.spotify-save,#playlist a.spotify-save:visited{
+  margin-top:14px;padding:12px 32px;color:var(--dusty-deep);text-decoration:none;
+  border:1.5px solid transparent;border-radius:999px;
+  background:
+    linear-gradient(180deg,#fffaf3,#fbe3e8) padding-box,
+    linear-gradient(135deg,#f6e8c8,#c9a672 30%,#fbefd0 52%,#b08c58 78%,#f1dfb5) border-box;
+  box-shadow:0 1px 2px rgba(103,55,72,.2),0 8px 18px rgba(166,91,118,.2),inset 0 1px 0 rgba(255,255,255,.95);
+  transition:transform .25s ease,box-shadow .25s ease,color .25s ease;
+}
+#playlist a.spotify-save:hover{
+  color:#fff;transform:translateY(-2px);
+  background:
+    linear-gradient(180deg,#d98aa5,#b9617f) padding-box,
+    linear-gradient(135deg,#f6e8c8,#c9a672 30%,#fbefd0 52%,#b08c58 78%,#f1dfb5) border-box;
+  box-shadow:0 1px 2px rgba(103,55,72,.25),0 12px 22px rgba(166,91,118,.32);
+}
+#playlist a.spotify-save:active{transform:translateY(0) scale(.98)}
+.song-player a:not([href]){display:none}
+
+/* ---------- RIGHT: record-player scene ---------- */
+.record-scene{
+  --p:calc(100cqw / 540);
+  position:relative;isolation:isolate;container-type:inline-size;
+  width:100%;max-width:560px;justify-self:center;aspect-ratio:540/585;
+}
+.record-scene>*{position:absolute}
+
+.warm-glow{
+  z-index:0;left:calc(var(--p)*-20);top:calc(var(--p)*20);width:calc(var(--p)*580);height:calc(var(--p)*560);pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,226,166,.62),rgba(255,206,196,.3) 52%,transparent 78%);
+}
+
+/* partially visible album sleeve behind the player */
+.album-sleeve{
+  z-index:1;left:calc(var(--p)*200);top:calc(var(--p)*22);width:calc(var(--p)*320);height:calc(var(--p)*320);
+  border-radius:calc(var(--p)*7);transform:rotate(7deg);
+  background:url(ivory-paper-texture.svg) 0 0/calc(var(--p)*160) calc(var(--p)*160),linear-gradient(145deg,#fde7ec,#f4c4d1 70%,#eeb2c3);
+  border:1px solid rgba(201,166,114,.7);
+  box-shadow:0 calc(var(--p)*4) calc(var(--p)*10) rgba(103,55,72,.22),inset 0 0 0 calc(var(--p)*9) rgba(255,248,240,.38),inset 0 0 0 calc(var(--p)*10) rgba(201,166,114,.6);
+}
+.album-sleeve:before{
+  content:'\2661';position:absolute;left:50%;top:calc(var(--p)*13);transform:translateX(-50%);
+  font-size:calc(var(--p)*26);line-height:1;color:var(--gold-deep);
+}
+
+/* turntable body: feet, thickness, then top face */
+.plinth-foot{
+  z-index:2;top:calc(var(--p)*462);width:calc(var(--p)*48);height:calc(var(--p)*20);border-radius:calc(var(--p)*5);
+  background:var(--gold-metal);box-shadow:0 calc(var(--p)*5) calc(var(--p)*7) rgba(62,32,44,.35);
+}
+.plinth-foot.left{left:calc(var(--p)*56)}.plinth-foot.right{left:calc(var(--p)*426)}
+.plinth-side{
+  z-index:3;left:calc(var(--p)*10);top:calc(var(--p)*84);width:calc(var(--p)*500);height:calc(var(--p)*390);
+  border-radius:calc(var(--p)*26);
+  background:linear-gradient(180deg,#efc8d0,#dba9b6 70%,#cf93a3);
+  border:1px solid rgba(169,134,80,.65);
+  box-shadow:0 calc(var(--p)*16) calc(var(--p)*26) rgba(98,52,68,.3),0 calc(var(--p)*3) calc(var(--p)*5) rgba(98,52,68,.22);
+}
+.turntable{
+  z-index:4;left:calc(var(--p)*10);top:calc(var(--p)*70);width:calc(var(--p)*500);height:calc(var(--p)*390);
+  border-radius:calc(var(--p)*26);
+  background:
+    url(ivory-paper-texture.svg) 0 0/calc(var(--p)*160) calc(var(--p)*160),
+    linear-gradient(135deg,rgba(255,255,255,.7),transparent 38%),
+    linear-gradient(150deg,#fffaf2 0%,#fbe9e6 48%,#f4d3da 100%);
+  border:1px solid rgba(201,166,114,.8);
+  box-shadow:
+    inset 0 calc(var(--p)*2) 0 rgba(255,255,255,.95),
+    inset 0 calc(var(--p)*-4) calc(var(--p)*8) rgba(190,120,140,.2),
+    0 calc(var(--p)*1) 0 rgba(255,255,255,.4);
+}
+.turntable:before{ /* champagne inlay line */
+  content:'';position:absolute;inset:calc(var(--p)*10);border-radius:calc(var(--p)*18);
+  border:1px solid rgba(201,166,114,.55);pointer-events:none;
+}
+.turntable:after{ /* soft diagonal sheen across the lacquer */
+  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 42%,transparent 54%);
+}
+.turntable>*{position:absolute}
+
+.platter-well{
+  left:calc(var(--p)*46);top:calc(var(--p)*21);width:calc(var(--p)*338);height:calc(var(--p)*338);border-radius:50%;
+  background:conic-gradient(from 210deg,#f3e2bd,#c9a672,#f7ebcf,#b8935f,#f3e2bd,#c9a672,#f7ebcf,#b8935f,#f3e2bd);
+  box-shadow:0 calc(var(--p)*2) calc(var(--p)*3) rgba(255,255,255,.85),0 calc(var(--p)*-1) calc(var(--p)*3) rgba(90,48,60,.25);
+}
+.platter-well:before{
+  content:'';position:absolute;inset:calc(var(--p)*6);border-radius:50%;
+  background:radial-gradient(circle,#ecc7cf 0 66%,#d9a3b1 100%);
+  box-shadow:inset 0 calc(var(--p)*4) calc(var(--p)*10) rgba(110,58,76,.5),inset 0 0 0 1px rgba(150,115,60,.4);
+}
+.record-shadow{
+  left:calc(var(--p)*60);top:calc(var(--p)*39);width:calc(var(--p)*310);height:calc(var(--p)*310);border-radius:50%;background:#1b1115;
+  box-shadow:0 calc(var(--p)*5) calc(var(--p)*9) rgba(30,14,20,.5);
+}
+.platter{left:calc(var(--p)*60);top:calc(var(--p)*35);width:calc(var(--p)*310);height:calc(var(--p)*310);border-radius:50%;will-change:transform}
+.platter img{width:100%;display:block}
+.platter .center-photo{
+  position:absolute;inset:37%;width:26%;height:26%;border-radius:50%;object-fit:cover;
+  -webkit-mask-image:radial-gradient(circle,transparent 6%,black 7%);mask-image:radial-gradient(circle,transparent 6%,black 7%);
+}
+.record-sheen{ /* fixed light reflection that stays put while the record turns */
+  left:calc(var(--p)*60);top:calc(var(--p)*35);width:calc(var(--p)*310);height:calc(var(--p)*310);border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 35deg,transparent 0deg,rgba(255,246,240,.3) 24deg,transparent 46deg,transparent 180deg,rgba(255,240,245,.22) 205deg,transparent 230deg,transparent 360deg);
+  mix-blend-mode:screen;
+  -webkit-mask-image:radial-gradient(circle closest-side,transparent 0 35%,#000 36%,#000 97%,transparent 100%);
+  mask-image:radial-gradient(circle closest-side,transparent 0 35%,#000 36%,#000 97%,transparent 100%);
+}
+.spindle{
+  left:calc(var(--p)*210);top:calc(var(--p)*185);width:calc(var(--p)*10);height:calc(var(--p)*10);border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fffbe9,#e3c88f 45%,#a98650);
+  box-shadow:0 calc(var(--p)*2) calc(var(--p)*3) rgba(40,20,28,.45);
+}
+
+/* gold tonearm: static pedestal + arm that swings about the pivot */
+.arm-base{
+  left:calc(var(--p)*369);top:calc(var(--p)*6);width:calc(var(--p)*118);height:calc(var(--p)*118);border-radius:50%;
+  background:radial-gradient(circle at 36% 30%,#fff8e4,#e1c58f 38%,#b8935f 72%,#e8d3a6);
+  box-shadow:0 calc(var(--p)*7) calc(var(--p)*11) rgba(62,32,44,.3),inset 0 0 0 calc(var(--p)*3) rgba(255,247,225,.7),inset 0 0 0 calc(var(--p)*5) rgba(150,115,60,.35);
+}
+.arm-base:after{content:'';position:absolute;inset:calc(var(--p)*15);border-radius:50%;border:1px solid rgba(150,115,60,.45)}
+.tonearm{
+  z-index:5;left:calc(var(--p)*316);top:calc(var(--p)*-12);width:calc(var(--p)*225);
+  filter:drop-shadow(calc(var(--p)*5) calc(var(--p)*9) calc(var(--p)*5) rgba(62,32,44,.32));
+}
+.gold-arm{
+  display:block;width:100%;height:auto;transform-origin:49.8% 22.8%;transform:rotate(-14deg);
+  transition:transform 1.6s cubic-bezier(.45,.05,.25,1);
+}
+#playlist.engaged .gold-arm{transform:rotate(16deg)}
+
+/* deck controls */
+.deck-button{
+  top:calc(var(--p)*361);width:calc(var(--p)*15);height:calc(var(--p)*15);border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fffbe9,#d9bb82 55%,#a98650);
+  box-shadow:0 calc(var(--p)*2) calc(var(--p)*3) rgba(62,32,44,.3);
+}
+.deck-button.b33{left:calc(var(--p)*218)}.deck-button.b45{left:calc(var(--p)*242)}
+.deck-knob{
+  left:calc(var(--p)*292);top:calc(var(--p)*354);width:calc(var(--p)*30);height:calc(var(--p)*30);border-radius:50%;
+  background:conic-gradient(from 20deg,#f6e8c8,#c9a672,#fbf0d4,#b8935f,#f6e8c8);
+  box-shadow:0 calc(var(--p)*4) calc(var(--p)*6) rgba(62,32,44,.35),inset 0 0 0 calc(var(--p)*3) rgba(255,247,225,.5);
+}
+.deck-knob:after{content:'';position:absolute;left:50%;top:calc(var(--p)*4);width:calc(var(--p)*2.5);height:calc(var(--p)*9);margin-left:calc(var(--p)*-1.25);border-radius:2px;background:#8a5a3f;transform-origin:50% calc(var(--p)*11);transform:rotate(-40deg);transition:transform 1s ease}
+#playlist.engaged .deck-knob:after{transform:rotate(45deg)}
+.deck-led{
+  left:calc(var(--p)*340);top:calc(var(--p)*364);width:calc(var(--p)*10);height:calc(var(--p)*10);border-radius:50%;
+  background:#e6c3cb;box-shadow:inset 0 0 0 1px rgba(150,115,60,.5);transition:background .8s,box-shadow .8s;
+}
+#playlist.engaged .deck-led{background:#ff9db8;box-shadow:inset 0 0 0 1px rgba(150,115,60,.5),0 0 calc(var(--p)*9) rgba(255,130,165,.85)}
+
+/* bow tied at the corner of the turntable */
+.record-bow{z-index:7;left:calc(var(--p)*-4);top:calc(var(--p)*28);width:calc(var(--p)*112);height:auto;transform:rotate(-14deg);filter:drop-shadow(0 calc(var(--p)*4) calc(var(--p)*5) rgba(103,55,72,.28))}
+
+/* scrapbook Polaroids (replaceable images: assets/photos/playlist-photo-01.png / -02.png) */
+.polaroid{
+  z-index:6;margin:0;aspect-ratio:1/1.22;
+  background:linear-gradient(160deg,#fffdf8,#f8eee2);border-radius:calc(var(--p)*2.5);
+  box-shadow:0 1px 1px rgba(90,48,60,.2),0 calc(var(--p)*5) calc(var(--p)*9) rgba(90,48,60,.2),0 calc(var(--p)*16) calc(var(--p)*24) rgba(90,48,60,.16);
+}
+.polaroid.first{left:calc(var(--p)*6);top:calc(var(--p)*430);width:calc(var(--p)*118);transform:rotate(-8deg)}
+.polaroid.second{left:calc(var(--p)*414);top:calc(var(--p)*438);width:calc(var(--p)*112);transform:rotate(6deg)}
+.polaroid .memory{position:absolute;left:7%;top:5.7%;width:86%;aspect-ratio:1;height:auto;object-fit:cover;background:#f6e3e7;display:block}
+.polaroid:before{ /* washi tape */
+  content:'';position:absolute;z-index:2;left:50%;top:-5%;width:42%;height:11%;transform:translateX(-50%) rotate(-4deg);
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.4) 0 2px,transparent 2px 7px),rgba(246,184,200,.78);
+  box-shadow:0 1px 2px rgba(90,48,60,.2);
+}
+.polaroid.second:before{transform:translateX(-50%) rotate(5deg)}
+.polaroid:after{ /* print gloss + inner edge over the photo */
+  content:'';position:absolute;left:7%;top:5.7%;width:86%;aspect-ratio:1;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.3),transparent 42%);
+  box-shadow:inset 0 0 0 1px rgba(90,48,60,.14),inset 0 0 calc(var(--p)*12) rgba(70,40,50,.22);
+}
+
+/* sparkles + musical glimmers */
+.spark{z-index:8;left:calc(var(--p)*var(--x));top:calc(var(--p)*var(--y));width:calc(var(--p)*var(--s));height:calc(var(--p)*var(--s));pointer-events:none;filter:drop-shadow(0 0 calc(var(--p)*4) rgba(240,208,150,.95));animation:twinkle var(--d,4.6s) ease-in-out var(--w,0s) infinite}
+.spark:before{content:'';display:block;width:100%;height:100%;background:linear-gradient(135deg,#fff8e2,#e2c48a);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.spark.s1{--x:88;--y:46;--s:15}.spark.s2{--x:168;--y:18;--s:10;--w:1.2s;--d:5.4s}.spark.s3{--x:4;--y:262;--s:12;--w:2.1s}
+.spark.s4{--x:512;--y:392;--s:14;--w:.7s}.spark.s5{--x:518;--y:500;--s:9;--w:2.8s;--d:5s}.spark.s6{--x:254;--y:548;--s:12;--w:1.6s}
+.spark.s7{--x:336;--y:562;--s:9;--w:3.2s}.spark.s8{--x:500;--y:6;--s:11;--w:.3s;--d:5.8s}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+
+.glimmers{z-index:8;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
+#playlist.engaged .glimmers{opacity:1}
+.glimmer{
+  position:absolute;left:calc(var(--p)*var(--x));top:calc(var(--p)*var(--y));font:400 calc(var(--p)*26)/1 Georgia,serif;color:var(--dusty);
+  text-shadow:0 0 calc(var(--p)*6) rgba(255,226,166,.95);opacity:0;animation:glimmer-rise 5.6s ease-in-out var(--w,0s) infinite;
+}
+.glimmer.g1{--x:46;--y:214}.glimmer.g2{--x:98;--y:122;--w:1.9s;color:var(--gold-deep);--dx:-8}.glimmer.g3{--x:326;--y:398;--w:3.6s;--dx:12}
+@keyframes glimmer-rise{
+  0%{opacity:0;transform:translate(0,calc(var(--p)*10)) rotate(-8deg)}
+  22%{opacity:.85}70%{opacity:.55}
+  100%{opacity:0;transform:translate(calc(var(--p)*var(--dx,10)),calc(var(--p)*-58)) rotate(10deg)}
+}
+
+/* two drifting petals, kept from the original page */
+.record-scene:after,.record-scene:before{content:'';position:absolute;z-index:9;pointer-events:none;top:7%;left:84%;width:18px;height:23px;background:url(flowers/sakura-petal.png) center/contain no-repeat;animation:record-petal 12s linear infinite;opacity:0}
+.record-scene:after{left:4%;animation-delay:-7s}
+@keyframes record-petal{15%,65%{opacity:.6}to{translate:-25px 240px;rotate:120deg;opacity:0}}
+
+/* ---------- closing message ---------- */
+.song-footer{display:flex;align-items:center;justify-content:center;gap:18px;padding-top:30px;margin-bottom:4px}
+.song-footer:before,.song-footer:after{content:'';flex:0 1 80px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.song-footer:after{transform:scaleX(-1)}
+
+/* ---------- small screens: stack, record scene first ---------- */
+@media(max-width:820px){
+  .soundtrack-layout{grid-template-columns:minmax(0,1fr);max-width:470px;gap:22px;padding:26px 14px 34px;margin-top:24px}
+  .record-scene{order:-1;width:min(100%,400px)}
+  .spotify-frame{max-width:none}
+  .song-footer:before,.song-footer:after{display:none}
+}
+@media(max-width:380px){.soundtrack-layout{padding-inline:10px}}
+
+/* ---------- reduced motion ---------- */
+@media(prefers-reduced-motion:reduce){
+  .record-scene:before,.record-scene:after,.spark,.glimmer{animation:none}
+  .glimmers{display:none}
+  .spark{opacity:.8}
+  .gold-arm,.deck-knob:after,.deck-led,#playlist a.spotify-save{transition:none}
+}

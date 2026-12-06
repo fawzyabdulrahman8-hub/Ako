@@ -1,0 +1,55 @@
+﻿#secret {background:radial-gradient(ellipse at 50% 36%,#493023,#231711 65%,#140f0d);color:#f5e6c9;text-align:center;padding:clamp(20px,4vw,52px) clamp(14px,4vw,48px);font-family:Georgia,serif}
+#secret::before {display:none}
+#secret::after {border-color:#ba905434;inset:7px;border-radius:4px}
+#secret .page-content {width:100%;margin:auto}
+#secret header {margin:0 auto 1.2rem}
+#secret h2 {font:400 clamp(42px,6vw,74px)/1.12 'Pinyon Script',cursive;color:#ffe6b7;margin:0;text-shadow:0 2px 16px #b3703455}
+#secret header p {margin:.25rem 0;color:#dfc8ad;font:italic clamp(14px,2vw,18px)/1.55 Georgia,serif}
+.keepsake-stage {position:relative;isolation:isolate;margin:auto;width:min(100%,760px,89svh);aspect-ratio:4/3;box-shadow:0 20px 50px #090604aa;border-radius:5px}
+.keepsake-stage::before {content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 34px 4px #ce8a3544;animation:memory-breathe 5s ease-in-out infinite alternate;pointer-events:none}
+.keepsake-world {position:absolute;width:768px;height:576px;transform-origin:0 0;overflow:hidden;border-radius:5px}
+.keepsake-world>.box-closed,.keepsake-world>.box-open {display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.box-open {opacity:0;transform:scale(1.025);transition:opacity 1.3s ease,transform 1.6s ease}
+.box-closed {transition:transform 1.8s ease}
+.unsealing .box-closed {transform:scale(1.022)}
+.is-open .box-open {transform:none;opacity:1}
+.box-trigger {position:absolute;inset:0;background:transparent;border:0;border-radius:inherit}
+.memory-dust,.memory-frames {position:absolute;inset:0;pointer-events:none}
+.memory-dust {overflow:hidden}
+.memory-dust i {position:absolute;width:2px;height:2px;background:#ffe4a7;border-radius:50%;box-shadow:0 0 5px #ffbf6c;animation:memory-drift 7s ease-in-out infinite;opacity:0}
+.candle-glow,.ribbon-light,.clasp-light {position:absolute;pointer-events:none;background:radial-gradient(ellipse,#ffd68f66,transparent 69%);mix-blend-mode:screen}
+.candle-glow {left:0;top:0;width:119px;height:121px;animation:memory-candle 2.3s ease-in-out infinite alternate}
+.ribbon-light,.clasp-light {opacity:0}
+.ribbon-light {left:81px;top:185px;width:260px;height:82px;transform:rotate(-12deg)}
+.clasp-light {left:393px;top:385px;width:87px;height:75px}
+.unsealing .ribbon-light {animation:memory-glint .75s both}
+.unsealing .clasp-light {animation:memory-glint .55s .43s both}
+.memory-frame,.memory-seal {position:absolute;appearance:none;padding:0;border:0;background:transparent;opacity:0;transition:opacity .85s var(--delay,0s);pointer-events:none}
+.memory-frame {inset:0;width:100%;height:100%}
+.memory-frame span {position:absolute;left:0;top:0;width:240px;height:240px;transform-origin:0 0;overflow:hidden}
+.memory-frame img,.memory-detail-photo img {display:block;width:100%;height:100%;object-fit:cover}
+.memory-frame::after,.memory-seal::after {content:'';position:absolute;inset:0;background:#ffe1a0;opacity:0;transition:opacity .2s}
+.memory-frame:hover::after,.memory-seal:hover::after,.memory-frame:focus-visible::after,.memory-seal:focus-visible::after {opacity:.24}
+.is-open .memory-frame,.is-open .memory-seal {opacity:1}
+.memory-frames:not([inert]) button {pointer-events:auto}
+.memory-seal {left:494px;top:377px;width:62px;height:54px;border-radius:50%;overflow:hidden}
+#secret .box-instruction {font:400 clamp(24px,3vw,32px)/1.2 'Pinyon Script',cursive;color:#f1cd99;margin:1rem 0 .6rem}
+.memory-actions {display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.memory-actions button {background:none;color:#e8cfb1;border:0;border-bottom:1px solid #ab865b88;padding:7px 4px;font-size:14px}
+.memory-dialog {width:min(90vw,390px);max-height:86svh;overflow:auto;padding:0;border:1px solid #ac916c;background:#f8eedc url('ivory-paper-texture.svg');color:#533928;box-shadow:0 20px 70px #08050399;text-align:center}
+.memory-dialog::backdrop {background:#150e0bd4;backdrop-filter:blur(5px)}
+.memory-dialog article {position:relative;padding:18px 18px 25px}
+.memory-dialog .memory-close {position:absolute;z-index:2;right:7px;top:7px;width:36px;height:36px;border-radius:50%;border:1px solid #ad9474;background:#fbf2e4;color:#58432e;font:24px/1 Georgia}
+.memory-detail-photo {aspect-ratio:1;overflow:hidden;background:#674936}
+#secret .memory-dialog h3,.memory-message {font:400 27px/1.25 'Pinyon Script',cursive}
+#secret .memory-dialog h3 {font-size:34px;margin:15px 0 7px}
+.memory-message p {margin:.4em 0}
+.memory-dialog.is-note {width:min(90vw,490px);text-align:left}
+.is-note article {padding:36px clamp(22px,5vw,48px);border-top:5px solid #6d2930}
+.is-note .memory-detail-photo {display:none}
+@keyframes memory-breathe {to{opacity:.35}}
+@keyframes memory-candle {0%,68%{opacity:.22}34%,100%{opacity:.54}}
+@keyframes memory-glint {40%{opacity:.8}100%{opacity:0}}
+@keyframes memory-drift {0%,100%{opacity:0}45%{opacity:.62}100%{transform:translate(10px,-32px)}}
+@media(prefers-reduced-motion:reduce){#secret *,#secret *::before,#secret *::after {animation:none!important;transition:none!important}.unsealing .box-closed{transform:none}}
+.flying-envelope {position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);aspect-ratio:270/168;background-size:284.444% 342.857%;background-position:77.912% 78.186%;clip-path:polygon(5% 1%,91% 12%,99% 97%,86% 96%,85% 84%,22% 75%,20% 88%,1% 83%);pointer-events:none}

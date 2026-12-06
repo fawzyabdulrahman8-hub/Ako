@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f9dce5"><title>For You, Dear Raghad, ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pinyon+Script&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#b44c6e;--ink:#71434f;--pink:#f6bdcd;--cream:#fff8ee;--edge:#dcaab6}*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:Georgia,serif;background:#fce8ec}button,a{ -webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #b44c6e;outline-offset:4px}button:disabled{opacity:.5;cursor:default}.page{min-height:100svh;display:none;position:relative;overflow:hidden;padding:clamp(24px,5vw,70px);isolation:isolate;background:radial-gradient(ellipse at 15% 10%,#fff8f1 0,transparent 50%),radial-gradient(ellipse at 90% 85%,#f5b5c2 0,transparent 55%),#fce1e7}.page.active{display:flex;flex-direction:column;justify-content:center;animation:appear .5s ease both}.page:after{content:' ';position:absolute;inset:12px;pointer-events:none;border:1px solid #d998ab70;border-radius:28px;z-index:-1}.page:before{content:'♡';position:absolute;right:3%;bottom:2%;font-size:clamp(54px,12vw,150px);color:#e7a2b56b;transform:rotate(-19deg);z-index:-1}.corner{position:absolute;top:15px;right:22px;width:110px;color:#d997aa;pointer-events:none;transform:rotate(18deg);opacity:1}.corner.left{top:auto;right:auto;bottom:12px;left:16px;transform:rotate(-18deg);width:85px}h1,h2,p{margin:0}h1,h2{text-align:center;font-weight:normal;color:var(--rose)}h1{font-size:clamp(34px,5.6vw,66px);line-height:1.13}h2{font-size:clamp(28px,4vw,46px);line-height:1.2}.script{font-family:'Segoe Script','Brush Script MT','Snell Roundhand',cursive;font-style:italic}.subtitle{text-align:center;margin:12px auto 28px;font-size:clamp(15px,2vw,20px)}.lock-layout{width:min(1100px,100%);margin:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px}.photos{display:flex;justify-content:center;align-items:center;position:relative;min-width:0;padding:15px 0}.heart-photo{width:53%;max-width:260px;filter:drop-shadow(0 6px 8px #b46a7d30);transform:rotate(-9deg)}.heart-photo+ .heart-photo{margin-left:-6%;transform:rotate(9deg)}.lock-panel{max-width:400px;width:100%;margin:auto;text-align:center}.lock-panel h1{font-size:clamp(29px,4vw,47px)}.pin{display:flex;justify-content:center;gap:10px;margin:25px 0 20px}.pin span{display:grid;place-items:center;width:55px;height:55px;border:1px solid var(--edge);border-radius:13px;background:var(--cream);font-size:22px;color:#edcbd3;box-shadow:0 3px 5px #a96c7c12}.pin span.filled{color:#c9567d;animation:pop .2s}.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:auto}.keypad button,.pill{border:1px solid var(--edge);border-radius:30px;background:#fff9f1;box-shadow:0 3px 7px #a96c7c13;transition:transform .15s,background .15s}.keypad button{height:48px;font-size:23px}.keypad button:active,.pill:active{transform:scale(.96)}.keypad button:hover,.pill:hover{background:#fff0f2}.keypad .confirm{background:#ef9eb6;color:#fff;border-color:#e59aaf}.status{height:24px;margin-top:10px;font-size:14px;color:#a83b5c}.gifts{display:flex;justify-content:center;gap:clamp(12px,5vw,70px);margin:25px auto 0;width:min(1100px,100%)}.gift{background:none;border:0;flex:1;min-width:0;max-width:270px;padding:0;transition:transform .25s;position:relative}.gift:hover{transform:translateY(-10px) rotate(-3deg)}.gift svg{width:100%;height:auto;filter:drop-shadow(0 8px 8px #a65a7330)}.gift small{display:block;margin-top:5px;font-size:15px}.gift .opened{color:#a8506a;min-height:20px}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:24px auto 0}.pill{padding:12px 23px;font-size:16px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.flower-layout{display:grid;grid-template-columns:1fr minmax(220px,1.25fr) 1fr;gap:24px;align-items:center;max-width:1050px;margin:18px auto 0;width:100%}.notes{display:flex;flex-direction:column;gap:27px}.note{padding:17px 12px;text-align:center;border:1px solid #ca8b9f;background:#fff8eddb;border-radius:16px 19px 13px 21px;position:relative;font-size:clamp(14px,1.8vw,19px);font-style:italic;box-shadow:0 4px 7px #bd798614}.note:after{content:'';width:12px;height:12px;position:absolute;bottom:-7px;left:24px;background:#fff8ed;border-bottom:1px solid #ca8b9f;border-right:1px solid #ca8b9f;transform:rotate(45deg)}.bouquet{background:#fff6ecb0;border:3px double #cf859c;border-radius:35px 25px 40px 26px;padding:8px;box-shadow:0 0 0 5px #fff6ec60}.bouquet svg{display:block;width:100%;max-height:390px}.playlist-layout{display:grid;grid-template-columns:minmax(180px,260px) minmax(220px,410px);gap:clamp(24px,6vw,75px);align-items:center;justify-content:center;margin:10px auto 0;width:100%}.player{background:#222025;border:7px solid #292429;border-radius:20px;color:#fff;padding:12px;box-shadow:0 9px 20px #6f384a30}.cover{aspect-ratio:1;background:radial-gradient(circle at 40% 20%,#ffe5ed,#df7298 70%);display:grid;place-content:center;text-align:center;border-radius:7px;color:#fff9f7;overflow:hidden}.cover strong{font-size:clamp(25px,4vw,40px);letter-spacing:.08em}.cover small{font-style:italic}.track{padding:13px 2px 8px;line-height:1.4}.track small{color:#d3c6ca}.controls{display:flex;align-items:center;justify-content:center;gap:12px}.controls button{background:transparent;border:0;color:white;font-size:21px;padding:8px}.controls .play{border:1px solid #b3a8ad;border-radius:50%;width:46px;height:46px}.progress{height:3px;background:#736a72;margin:8px 2px 10px;border-radius:8px;overflow:hidden}.progress i{display:block;width:0;height:100%;background:#f4a5c3;transition:width .3s}.vinyl-wrap{position:relative}.vinyl{width:100%;aspect-ratio:1;border-radius:50%;position:relative;background:repeating-radial-gradient(circle,#17151a 0px,#17151a 2px,#242228 3px,#151318 5px);box-shadow:0 12px 22px #722e4c35;display:grid;place-items:center;overflow:hidden;animation:spin 5s linear infinite;animation-play-state:paused}.vinyl:before{content:'';position:absolute;inset:0;background:conic-gradient(from 25deg,transparent,#ffffff15,transparent 24%,#ffffff24 33%,transparent 48%,#ffffff18 65%,transparent 77%)}.vinyl.playing{animation-play-state:running}.vinyl-label{width:34%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#fbd6e1,#e47fa3);border:5px solid #17151a;position:relative}.vinyl-label:after{content:'';width:7%;aspect-ratio:1;border-radius:50%;background:#fff9ee;position:absolute}.vinyl-label span{position:absolute;top:17%;font-size:clamp(11px,1.6vw,16px);color:#a94e70}.music-status{font-size:13px;color:#edd3df;text-align:center;min-height:20px;margin-top:7px}.external{display:block;color:#ffd5e1;text-align:center;font:12px Arial,sans-serif;margin:8px 0}.letter{max-width:720px;width:100%;margin:24px auto 0;padding:clamp(24px,5vw,52px);background:#fff8e9;border:1px solid #e3c3ad;border-radius:5px 17px 8px 13px;box-shadow:0 13px 30px #a15c6d26;position:relative;transform:rotate(-.6deg);font-size:clamp(17px,2.2vw,23px);line-height:1.75}.letter:before{content:'♡';position:absolute;right:17px;top:8px;font-size:35px;color:#db8ea3}.letter p{white-space:pre-wrap;margin:0 0 20px}.signature{text-align:right;color:var(--rose);font-size:1.15em}.float-heart{position:fixed;z-index:10;pointer-events:none;animation:float 1.4s ease-out forwards;color:#d95788;font-size:20px}@keyframes float{to{transform:translate(var(--dx),-170px) rotate(30deg);opacity:0}}@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}@keyframes pop{50%{transform:scale(1.15)}}@keyframes spin{to{transform:rotate(360deg)}}
+/* A single, non-interactive stardust veil shared by every page. */
+.stardust{position:fixed;inset:0;z-index:2;overflow:hidden;pointer-events:none;user-select:none;contain:strict}
+.stardust *{pointer-events:none}
+.stardust-star{position:absolute;width:var(--size);height:var(--size);opacity:0;animation:stardust-bloom var(--life) linear both;transform-origin:center}
+.stardust-star svg{display:block;width:100%;height:100%;overflow:visible;fill:#fff;filter:drop-shadow(0 0 3px #ffffffb3) drop-shadow(0 0 7px #ffffff55)}
+.stardust-star .satellite{transform-box:fill-box;transform-origin:center;animation:stardust-satellite 2.3s ease-in-out infinite alternate}
+.stardust-star .satellite:last-child{animation-delay:-1.3s}
+@keyframes stardust-bloom{
+  0%{opacity:0;transform:translate3d(0,5px,0) rotate(var(--turn)) scale(.2)}
+  20%{opacity:var(--shine);transform:translate3d(0,1px,0) rotate(0deg) scale(1)}
+  40%{opacity:calc(var(--shine)*.48);transform:translate3d(1px,-2px,0) rotate(7deg) scale(.78)}
+  58%{opacity:var(--shine);transform:translate3d(2px,-4px,0) rotate(13deg) scale(1.08)}
+  78%{opacity:calc(var(--shine)*.6);transform:translate3d(3px,-7px,0) rotate(19deg) scale(.85)}
+  100%{opacity:0;transform:translate3d(4px,-12px,0) rotate(26deg) scale(.15)}
+}
+@keyframes stardust-satellite{from{opacity:.3;transform:scale(.65)}to{opacity:.85;transform:scale(1)}}
+.stardust-comet{animation:stardust-flight var(--life) linear both}
+@keyframes stardust-flight{
+  0%{opacity:0;transform:translate3d(0,0,0) rotate(-15deg) scale(.3)}
+  12%{opacity:.85}
+  50%{opacity:.95}
+  85%{opacity:.6}
+  100%{opacity:0;transform:translate3d(var(--travel-x),var(--travel-y),0) rotate(45deg) scale(.65)}
+}
+@media(prefers-reduced-motion:reduce){.stardust{display:none}}
+
+@media(max-width:650px){.page{padding:35px 22px}.lock-layout{grid-template-columns:1fr;gap:10px}.photos{max-width:290px;margin:auto;padding:0}.heart-photo{max-width:150px}.lock-panel h1{font-size:30px}.pin{margin:18px 0}.pin span{width:46px;height:46px}.keypad button{height:44px}.corner{width:64px}.gifts{gap:9px}.gift small{font-size:13px}.flower-layout{grid-template-columns:1fr 1fr;gap:16px}.bouquet{grid-row:1;grid-column:1/-1;width:min(240px,75%);margin:auto}.notes{gap:13px}.note{font-size:14px;padding:12px 8px}.playlist-layout{grid-template-columns:1fr;max-width:280px;gap:18px}.vinyl-wrap{grid-row:1;width:70%;margin:auto}.player{width:100%}.cover{aspect-ratio:2.2}.letter{line-height:1.55}.actions{margin-top:20px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition:none!important}}
+
+/* Romantic handwritten typography */
+:root{--handwriting:'Dancing Script','Segoe Print','Bradley Hand','Brush Script MT',cursive;--calligraphy:'Great Vibes','Edwardian Script ITC','Snell Roundhand','Brush Script MT','Segoe Script',cursive}
+body{font-family:var(--handwriting);font-weight:500;font-size:19px}
+h1,h2,.script{font-family:var(--calligraphy);font-style:normal;font-weight:400;letter-spacing:0;line-height:1.3}
+h1{font-size:clamp(46px,7vw,88px)}
+h2{font-size:clamp(39px,5.5vw,68px)}
+.lock-panel h1{font-size:clamp(39px,5vw,62px)}
+.subtitle{font-size:clamp(21px,2.7vw,29px)}
+.keypad button{font-size:27px;font-weight:600}
+.status{font-size:19px}
+.gift small{font-size:22px}.gift .opened{font-size:18px}
+.pill{font-size:21px;font-weight:600}
+.note{font-size:clamp(19px,2.4vw,26px);font-style:normal;line-height:1.25}
+.letter{font-size:clamp(22px,2.8vw,29px);line-height:1.6;font-weight:500}
+.signature{font-size:1.55em;line-height:1.4}
+.cover strong{font-family:var(--calligraphy);font-weight:400;letter-spacing:.02em;font-size:clamp(33px,5vw,54px)}
+.cover small{font-style:normal;font-size:19px}.track strong{font-weight:700}.track small{font-size:16px}
+.vinyl-label span{font-size:clamp(14px,2vw,21px)}
+.music-status,.external{font-family:var(--handwriting);font-size:17px}
+.controls button,.pin span{font-family:Georgia,serif}
+@media(max-width:650px){.lock-panel h1{font-size:clamp(37px,9vw,47px)}.gift small{font-size:18px}.gift .opened{font-size:16px}.note{font-size:18px}.letter{font-size:23px;line-height:1.55}.pill{font-size:19px}.status{font-size:17px}.vinyl-label span{font-size:14px}}
+
+/* Unmodified satin PNG, preserving its transparency and proportions. */
+.bow-image{pointer-events:none;opacity:1;filter:drop-shadow(0 2px 2px #71434f18)}
+img.bow-image{display:block;height:auto;object-fit:contain;user-select:none}
+.corner.bow-image{width:104px;top:12px;right:18px}
+.corner.left.bow-image{width:82px;top:auto;right:auto;bottom:10px;left:12px}
+@media(max-width:650px){.corner.bow-image{width:60px;top:10px;right:12px}.corner.left.bow-image{width:56px;top:auto;right:auto;bottom:10px;left:10px}}
+</style><link rel="stylesheet" href="assets/gifts.css"><link rel="stylesheet" href="assets/letter.css"><link rel="stylesheet" href="assets/flowers.css?v=tent-card-2"><link rel="stylesheet" href="assets/playlist.css"><link rel="stylesheet" href="assets/memories.css"></head><body>
+<!-- Edit the CONFIG object near the end of this file to personalize everything. -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+
+
+
+<linearGradient id="petal" x2=".8" y2="1"><stop stop-color="#ffe1e7"/><stop offset=".6" stop-color="#ee8eaa"/><stop offset="1" stop-color="#c95079"/></linearGradient><linearGradient id="petal2" x2=".6" y2="1"><stop stop-color="#fff3f2"/><stop offset="1" stop-color="#e698b0"/></linearGradient><symbol id="tulip" viewBox="0 0 80 180"><path d="M40 46 Q35 95 43 177" stroke="#64815e" stroke-width="6" fill="none"/><path d="M40 130 Q5 104 5 69 Q41 80 42 137 M42 145 Q75 111 75 87 Q44 98 42 145" fill="#7e9c72" stroke="#688967" stroke-width="1"/><path d="M40 61 C9 55 4 24 15 8 Q28 11 39 26 Q44 2 58 7 Q80 29 63 52 Q54 63 40 61Z" fill="url(#petal)" stroke="#c66c89" stroke-width="1"/><path d="M40 61 Q14 40 23 10 Q42 10 49 32 Q58 13 69 11 Q77 52 40 61Z" fill="url(#petal2)" stroke="#d3879e" stroke-width="1"/></symbol>
+</defs></svg>
+<section class="page active" id="lock" aria-labelledby="lockTitle"><img class="corner bow-image" src="assets/Glossy Pastel Pink Ribbon Bow.png" alt="" aria-hidden="true" draggable="false"><div class="lock-layout"><div class="photos" id="photos"></div><div class="lock-panel"><h1 class="script" id="lockTitle">Enter our secret code ♡</h1><div class="pin" id="pin" aria-label="Four digit secret code"></div><div class="keypad" id="keypad"></div><p class="status" id="status" aria-live="polite"></p></div></div></section>
+<section class="page" id="gifts" aria-labelledby="giftTitle">
+<div class="gift-lace" aria-hidden="true"></div><img class="gift-floral floral-top" src="assets/blush-rose-spray.svg" alt=""><img class="gift-floral floral-bottom" src="assets/ivory-blossom-spray.svg" alt=""><div class="gift-paper" aria-hidden="true"></div>
+<img class="corner bow-image" src="assets/Glossy Pastel Pink Ribbon Bow.png" alt="">
+
+<div class="gift-petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<header class="gift-heading"><p class="gift-eyebrow">Made with love, just for you <svg class="inline-heart" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27C11 23 3 17 3 10C3 3 12 2 16 9C20 2 29 3 29 10C29 17 21 23 16 27Z"/></svg></p><h1 id="giftTitle">A Little Piece of My Heart</h1><p class="subtitle">Three little surprises for the girl who means everything to me.</p><span class="pearl-divider" aria-hidden="true"><svg class="inline-heart" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27C11 23 3 17 3 10C3 3 12 2 16 9C20 2 29 3 29 10C29 17 21 23 16 27Z"/></svg></span></header>
+<div class="gifts" id="giftList"></div>
+<div id="secretGift" class="secret-gift" hidden><h2>Did you really think that was all, my love?</h2><div id="secretGiftBox"></div></div>
+<p class="gift-footer">Every little detail is for you.</p><p class="sr-only" id="giftAnnouncement" aria-live="polite"></p>
+</section>
+<section class="page" id="flowers" aria-labelledby="flowerTitle"><img class="corner bow-image" src="assets/Glossy Pastel Pink Ribbon Bow.png" alt=""><header class="flowers-heading"><h2 id="flowerTitle"></h2><p class="flowers-subtitle" id="flowerSubtitle"></p><div class="flowers-divider" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27C9 22 3 17 3 10C3 3 12 2 16 9C20 2 29 3 29 10C29 17 23 22 16 27Z"/></svg></div></header><div class="flower-boutique"><div class="flower-notes" id="notesLeft"></div><div class="flower-center"><div class="bouquet-display"><button class="bouquet-arrow previous" id="previousBouquet" aria-label="Previous bouquet">&#8249;</button><button class="bouquet-touch" id="bouquetTouch" aria-label="Scatter petals from the bouquet"><span class="bouquet-images" id="bouquetImages"></span></button><button class="bouquet-arrow following" id="nextBouquet" aria-label="Next bouquet">&#8250;</button><img class="flower-tent-card" id="flowerTentCard" src="assets/decorations/flower-tent-card.png" alt="I&#39;d give you real flowers every day if I could, but these will never wither." loading="lazy"><div class="flower-effects" id="flowerEffects" aria-hidden="true"></div></div><h3 class="bouquet-name" id="bouquetName" aria-live="polite"></h3><div class="bouquet-indicators" id="bouquetIndicators" aria-label="Choose a bouquet"></div></div><div class="flower-notes" id="notesRight"></div></div><p class="flowers-footer" id="flowerFooter"></p><div class="actions"><button class="pill" data-home>&larr; Back to gifts</button><button class="pill" data-next>Next &rarr;</button></div></section>
+<section class="page" id="playlist" aria-labelledby="soundtrackTitle">
+<h2 id="soundtrackTitle">If My Heart Had a Soundtrack</h2><p class="song-script">In every song, I find a little piece of you.</p><div class="song-divider" aria-hidden="true">&#9825;</div>
+<div class="soundtrack-layout">
+<div class="song-player"><div class="spotify-frame"><div class="spotify-embed"><div id="spotifyHost"></div><p id="spotifyStatus" role="status"></p></div></div>
+<p class="song-script">Every song here holds a little piece of my love for you.</p><a class="pill spotify-save" id="spotifyLink" target="_blank" rel="noopener noreferrer">Our playlist on Spotify &#9825;</a></div>
+<div class="record-scene" aria-hidden="true">
+<span class="warm-glow"></span><span class="album-sleeve"></span>
+<span class="plinth-foot left"></span><span class="plinth-foot right"></span><span class="plinth-side"></span>
+<div class="turntable"><span class="platter-well"></span><span class="record-shadow"></span>
+<div class="platter"><img src="assets/music/vinyl-record.png" alt="" loading="lazy"><img class="center-photo" src="assets/music/vinyl-center-photo.png" alt="" loading="lazy"></div>
+<span class="record-sheen"></span><span class="spindle"></span><span class="arm-base"></span>
+<div class="tonearm"><img class="gold-arm" src="assets/music/vinyl-tonearm.png" alt="" loading="lazy"></div>
+<span class="deck-button b33"></span><span class="deck-button b45"></span><span class="deck-knob"></span><span class="deck-led"></span></div>
+<figure class="polaroid first"><img class="memory first" src="assets/photos/playlist-photo-01.png" loading="lazy" alt=""></figure>
+<figure class="polaroid second"><img class="memory second" src="assets/photos/playlist-photo-02.png" loading="lazy" alt=""></figure>
+<img class="record-bow" src="assets/Glossy Pastel Pink Ribbon Bow.png" alt="" loading="lazy">
+<span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span><span class="spark s5"></span><span class="spark s6"></span><span class="spark s7"></span><span class="spark s8"></span>
+<span class="glimmers"><span class="glimmer g1">&#9834;</span><span class="glimmer g2">&#9835;</span><span class="glimmer g3">&#9834;</span></span>
+</div></div>
+<p class="song-script song-footer">Perhaps music is just another way of saying I love you.</p>
+<div class="actions"><button class="pill" data-home>&larr; Back to gifts</button><button class="pill" data-next>Next &rarr;</button></div></section>
+<section class="page" id="letter"><img class="corner bow-image" src="assets/Glossy Pastel Pink Ribbon Bow.png" alt="" aria-hidden="true" draggable="false"><h2>A Letter From My Heart</h2><audio id="letterSoundtrack" loop preload="none"></audio><button type="button" id="letterMute" aria-label="Mute letter music" aria-pressed="false" title="Mute letter music" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="sound-waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="mute-cross" d="m16 9 5 6m0-6-5 6"/></svg></button><div class="envelope-scene" id="envelopeScene"><button class="envelope-button" id="openEnvelope" aria-label="Open your sealed love letter"><span class="envelope-back"></span><span class="envelope-paper"><span>Dear Raghad,</span></span><span class="envelope-front"></span><span class="envelope-flap"></span><span class="envelope-ribbon" aria-hidden="true"><img class="ribbon-half ribbon-left" src="assets/envelope-satin-wrap.png" alt=""><img class="ribbon-half ribbon-right" src="assets/envelope-satin-wrap.png" alt=""></span><span class="wax-seal" aria-hidden="true"><img class="wax-half wax-left" src="assets/rose-heart-laurel-seal.png" alt=""><img class="wax-half wax-right" src="assets/rose-heart-laurel-seal.png" alt=""></span></button><p class="envelope-caption">Some things are better written than spoken.</p></div><article class="letter revealed-letter" id="fullLetter" hidden><span class="letter-corner-trim" aria-hidden="true"><img class="letter-red-ribbon top-right" src="assets/decorations/letter-red-ribbon.png" alt="" draggable="false"><img class="letter-red-ribbon bottom-left" src="assets/decorations/letter-red-ribbon.png" alt="" draggable="false"></span><img class="letter-red-bow" src="assets/decorations/letter-red-bow.png" alt="" aria-hidden="true" draggable="false"><p id="letterText"></p><div class="signature script" id="signature"></div></article><div class="actions"><button class="pill" data-home>← Back to gifts</button><button class="pill" id="restart">Start again ♡</button></div></section>
+<section class="page" id="secret" aria-labelledby="secretTitle">
+  <header><h2 id="secretTitle">Our Little Forever</h2><p>Some moments deserve to be kept forever.</p></header>
+  <div class="keepsake-stage">
+    <div class="keepsake-world">
+      <img class="box-closed" alt="A walnut keepsake box tied with a burgundy ribbon">
+      <img class="box-open" alt="Four clipped Polaroids and a wax-sealed envelope inside the box">
+      <i class="candle-glow" aria-hidden="true"></i><i class="ribbon-light" aria-hidden="true"></i><i class="clasp-light" aria-hidden="true"></i>
+      <div class="memory-frames" inert></div>
+    </div>
+    <div class="memory-dust" aria-hidden="true"></div>
+    <button type="button" class="box-trigger" aria-label="Open our memories"></button>
+  </div>
+  <p class="box-instruction" aria-live="polite">Open our memories &#9825;</p>
+  <div class="memory-actions"><button type="button" data-home>&larr; Back to gifts</button><button type="button" class="memory-mute" aria-pressed="false" hidden>Mute music</button></div>
+  <dialog class="memory-dialog" aria-labelledby="memory-detail-title"><article><button class="memory-close" aria-label="Close memory">&times;</button><div class="memory-detail-photo"><img alt=""></div><h3 id="memory-detail-title"></h3><div class="memory-message"></div></article></dialog>
+</section>
+<div class="stardust" id="stardust" aria-hidden="true" inert></div>
+<script src="assets/gifts.js"></script>
+<script>
+// PERSONALIZE HERE — no changes to the layout or logic required.
+const CONFIG = {
+  pin: '2810', // Demo PIN. Change to any four digits.
+  photos: ['assets/photos/her-photo.png', 'assets/photos/my-photo.png'], // Example: ['photos/her.jpg','photos/me.jpg']
+  flowerTitle: 'A Bouquet That Never Withers',
+  flowerSubtitle: "If I could, I'd bring you flowers every single day.",
+  flowerFooter: 'Even the prettiest flowers remind me of you.',
+  flowerTag: "I'd give you real flowers every day if I could, but these will never wither.",
+  flowerSecret: "I'd give you real flowers every day if I could, but these will never wither.",
+  bouquets: [
+    {name:'Blush & Ivory Lilies', image:'assets/flowers/lily-bouquet.png', petal:'assets/flowers/lily-petal.png', softenEdges:true},
+    {name:'Pink Sakura', image:'assets/flowers/sakura-bouquet.png', petal:'assets/flowers/sakura-petal.png'}
+  ],
+  notes: ['You make my heart bloom.','Life feels sweeter with you.','You make every moment sweeter.','I choose you every day.','My love for you keeps growing.','My heart will always choose you.'],
+ letterSongPath: 'assets/music/letter-song.mp3',
+ letterSongVolume: 0.60,
+ spotifyPlaylistUrl: 'https://open.spotify.com/playlist/6reJX9V6iPB2O0cQncaTga?utm_source=copy-link&pi=2SWLGHViSMO7P',
+  letter: 'Dear Raghad,\n\nFalling in love with you was never something I planned, but it turned out to be the most beautiful thing that has ever happened to me.\n\nI wish you could see yourself through my eyes, even just for a moment. Only then would you understand how special you are to me.',
+  signature: 'Always yours, ♡'
+};
+const $=s=>document.querySelector(s);let entered='',unlocked=false,opened=new Set(),trackIndex=0;
+renderGifts();
+const heart='M110 195 C90 180 12 126 12 67 C12 14 75 5 110 51 C145 5 208 14 208 67 C208 126 130 180 110 195Z';
+CONFIG.photos.forEach((src,i)=>{const el=document.createElement('div');el.className='heart-photo';el.innerHTML=`<svg viewBox="0 0 220 210" role="img" aria-label="${i?'Your photo':'Her photo'}"><defs><clipPath id="heart${i}"><path d="${heart}" transform="translate(13 12) scale(.88)"/></clipPath></defs><path d="${heart}" fill="#fff6ed" stroke="#d8a2b2" stroke-width="5" stroke-dasharray="3 5" stroke-linecap="round"/><path d="${heart}" fill="#f5bdcf" transform="translate(13 12) scale(.88)"/><g clip-path="url(#heart${i})"><rect width="220" height="210" fill="${i?'#efd4d9':'#f5c3d3'}"/><text x="110" y="97" text-anchor="middle" font-size="38" fill="#bd6485">♡</text><text x="110" y="124" text-anchor="middle" font-size="15" fill="#9c5270">${i?'Your photo':'Her photo'}</text></g><image class="bow-image" href="assets/Glossy Pastel Pink Ribbon Bow.png" x="${i?139:2}" y="0" width="76" height="76" preserveAspectRatio="xMidYMid meet"/></svg>`;if(src){const g=el.querySelector('g');const img=document.createElementNS('http://www.w3.org/2000/svg','image');img.setAttribute('href',src);const f=[{x:48,y:0,w:120,h:213},{x:50,y:6,w:120,h:213}][i]||{x:0,y:0,w:220,h:210};const bg=document.createElementNS('http://www.w3.org/2000/svg','image');bg.setAttribute('href',src);bg.setAttribute('width','220');bg.setAttribute('height','210');bg.setAttribute('preserveAspectRatio','xMidYMid slice');bg.setAttribute('style','filter:blur(7px)');g.append(bg);img.setAttribute('x',f.x);img.setAttribute('y',f.y);img.setAttribute('width',f.w);img.setAttribute('height',f.h);img.setAttribute('preserveAspectRatio','xMidYMid slice');g.append(img)}$('#photos').append(el)});
+function show(id){if(id!=='lock'&&!unlocked)return;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));window.scrollTo(0,0);if(['flowers','playlist','letter'].includes(id)){opened.add(id);renderGifts()}if(id==='playlist')openSpotifyPlaylist();if(typeof leaveLetterSoundtrack==='function')leaveLetterSoundtrack();if(id==='letter')resetLetterEnvelope();else if(typeof cancelLetterReveal==='function')cancelLetterReveal();if(id==='gifts')scheduleSecretGift()}
+function renderPin(){ $('#pin').innerHTML=Array.from({length:4},(_,i)=>`<span class="${i<entered.length?'filled':''}">♥</span>`).join('');$('#pin').setAttribute('aria-label',`${entered.length} of 4 digits entered`)}
+function addDigit(v){if(entered.length<4){entered+=v;$('#status').textContent='';renderPin()}}
+function submit(){if(entered===CONFIG.pin){unlocked=true;entered='';renderPin();$('#status').textContent='';show('gifts');burst(innerWidth/2,innerHeight/2)}else{$('#status').textContent=entered.length===4?'Not quite, my love. Try again ♡':'Enter all four digits ♡';if(entered.length===4){entered='';renderPin()}}}
+['1','2','3','4','5','6','7','8','9','⌫','0','♥'].forEach(k=>{const b=document.createElement('button');b.textContent=k;b.type='button';if(k==='♥'){b.className='confirm';b.setAttribute('aria-label','Unlock');b.onclick=submit}else if(k==='⌫'){b.setAttribute('aria-label','Delete digit');b.onclick=()=>{entered=entered.slice(0,-1);renderPin();$('#status').textContent=''}}else{b.onclick=()=>addDigit(k)}$('#keypad').append(b)});renderPin();document.addEventListener('keydown',e=>{if(!$('#lock').classList.contains('active'))return;if(/^\d$/.test(e.key))addDigit(e.key);if(e.key==='Backspace'){entered=entered.slice(0,-1);renderPin()}if(e.key==='Enter'&&document.activeElement.tagName!=='BUTTON')submit()});
+function burst(x,y){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<14;i++){const h=document.createElement('span');h.className='float-heart';h.textContent=i%2?'♡':'♥';h.style.left=x+'px';h.style.top=y+'px';h.style.setProperty('--dx',(Math.random()*260-130)+'px');h.style.animationDelay=(Math.random()*.2)+'s';document.body.append(h);setTimeout(()=>h.remove(),1800)}}
+$('#letterText').textContent=CONFIG.letter;$('#signature').textContent=CONFIG.signature;document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>show('gifts'));document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>show('gifts'));$('#restart').onclick=()=>{unlocked=false;opened.clear();resetSecretGift();renderGifts();show('lock')};
+
+// Curved four-point silhouettes; no fonts, dots, or line-based particles.
+(() => {
+  const sky = document.getElementById('stardust');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const shape = 'M32 0 C35 23 41 29 64 32 C41 35 35 41 32 64 C29 41 23 35 0 32 C23 29 29 23 32 0Z';
+  const random = (min,max) => min + Math.random() * (max-min);
+  // Cut out the actual heart silhouettes, including their rotated outlines.
+  // The same mask covers ambient sparkles, comet heads, and their trails.
+  function maskPhotoHearts() {
+    const holes = [...document.querySelectorAll('.page.active .heart-photo svg > path:first-of-type')].map(path => {
+      const matrix = path.getScreenCTM();
+      if(!matrix) return '';
+      const {a,b,c,d,e,f} = matrix;
+      return `<path d="${path.getAttribute('d')}" transform="matrix(${a} ${b} ${c} ${d} ${e} ${f})" fill="black" stroke="black" stroke-width="8"/>`;
+    }).join('');
+    if(!holes) {sky.style.maskImage = sky.style.webkitMaskImage = 'none'; return;}
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${innerWidth}" height="${innerHeight}"><defs><mask id="hearts"><rect width="100%" height="100%" fill="white"/>${holes}</mask></defs><rect width="100%" height="100%" fill="white" mask="url(#hearts)"/></svg>`;
+    sky.style.maskImage = sky.style.webkitMaskImage = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+  }
+  let maskFrame;
+  function refreshHeartMask() {
+    cancelAnimationFrame(maskFrame);
+    // Follow the page's entrance animation before settling into a static mask.
+    const until = performance.now() + 650;
+    function update() {
+      maskPhotoHearts();
+      if(performance.now() < until) maskFrame = requestAnimationFrame(update);
+    }
+    update();
+  }
+  window.addEventListener('scroll',maskPhotoHearts,{passive:true});
+  let bloomTimer, cometTimer;
+  const trailTimers = new Set();
+  const running = () => !motion.matches && !document.hidden;
+  const targetCount = () => Math.round(Math.min(72, Math.max(36, innerWidth * innerHeight / 15000)));
+  function sparkle(x,y,size,life,shine,cluster=false,age=0) {
+    if (sky.childElementCount >= 130) return null;
+    const star = document.createElement('span');
+    star.className = 'stardust-star';
+    star.style.cssText = `left:${x}px;top:${y}px;--size:${size}px;--life:${life}ms;--shine:${shine};--turn:${random(-25,-8)}deg;animation-delay:-${age}ms`;
+    star.innerHTML = `<svg viewBox="0 0 64 64" focusable="false" aria-hidden="true"><path d="${shape}"/>${cluster ? `<path class="satellite" d="${shape}" transform="translate(62 -16) scale(.24)"/><path class="satellite" d="${shape}" transform="translate(-23 43) scale(.16)"/>` : ''}</svg>`;
+    star.addEventListener('animationend', event => {if(event.target === star) star.remove()});
+    sky.append(star);
+    return star;
+  }
+  function ambient(seed=false) {
+    // Keep bright sparkles away from text and controls, including after navigation.
+    const protectedRects = [...document.querySelectorAll('.page.active h1,.page.active h2,.page.active p,.page.active button,.page.active .note,.page.active .letter,.page.active .player')].map(el => el.getBoundingClientRect());
+    let x,y,clear=false;
+    const size = Math.random() < .22 ? random(18,28) : random(6,15);
+    for(let attempt=0; attempt<16; attempt++) {
+      x=random(8,Math.max(9,innerWidth-size-8)); y=random(8,Math.max(9,innerHeight-size-8));
+      clear = !protectedRects.some(r => x+size+8>r.left && x-8<r.right && y+size+8>r.top && y-8<r.bottom);
+      if(clear) break;
+    }
+    if(!clear) return;
+    const life=random(4200,7800);
+    sparkle(x,y,size,life,random(.4,.86),size>18 && Math.random()<.65,seed?random(500,life*.75):0);
+  }
+  function bloom() {
+    if(!running()) return;
+    if(sky.querySelectorAll('.stardust-star:not(.stardust-comet)').length < targetCount()) ambient();
+    bloomTimer=setTimeout(bloom,random(65,110));
+  }
+  function comet() {
+    if(!running()) return;
+    const size=random(23,33), life=random(2200,3100);
+    const fromLeft = Math.random() < .5;
+    const x=random(fromLeft ? .04 : .5,fromLeft ? .5 : .92)*innerWidth;
+    const y=random(.04,.68)*innerHeight;
+    const distance=random(.25,.52)*innerWidth;
+    const dx=fromLeft ? Math.min(innerWidth-x-size,distance) : -Math.min(x-8,distance);
+    const dy=Math.min(innerHeight-y-size-8,random(.18,.38)*innerHeight);
+    const head=sparkle(x,y,size,life,.8,true);
+    if(head) {
+      head.classList.add('stardust-comet');
+      head.style.setProperty('--travel-x',`${dx}px`);
+      head.style.setProperty('--travel-y',`${dy}px`);
+      // Delayed miniature SVG stars linger at the head's previous positions.
+      for(let i=1;i<=20;i++) {
+        const t=i/23;
+        const timer=setTimeout(() => {
+          trailTimers.delete(timer);
+          if(running()) sparkle(x+dx*t+size/2+random(-6,6),y+dy*t+size/2+random(-6,6),random(4,10),random(1100,2100),random(.35,.7));
+        },life*t);
+        trailTimers.add(timer);
+      }
+    }
+    cometTimer=setTimeout(comet,random(2400,4800));
+  }
+  function reset() {
+    refreshHeartMask();
+    clearTimeout(bloomTimer); clearTimeout(cometTimer);
+    trailTimers.forEach(clearTimeout); trailTimers.clear(); sky.replaceChildren();
+    if(!running()) return;
+    for(let i=0;i<targetCount();i++) ambient(true);
+    bloom(); cometTimer=setTimeout(comet,random(900,1800));
+  }
+  document.addEventListener('visibilitychange',reset);
+  motion.addEventListener('change',reset);
+  // Clear old positions on navigation; the veil remains shared across all views.
+  const pageObserver = new MutationObserver(reset);
+  document.querySelectorAll('.page').forEach(page => pageObserver.observe(page,{attributes:true,attributeFilter:['class']}));
+  let resizeTimer;
+  window.addEventListener('resize',() => {clearTimeout(resizeTimer);resizeTimer=setTimeout(reset,180)});
+  reset();
+})();
+
+</script><script src="assets/playlist.js"></script><script src="assets/letter.js"></script><script src="assets/page-scales.js"></script><script src="assets/flowers.js?v=tent-card-2"></script><script src="assets/memories.js"></script></body></html>

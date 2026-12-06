@@ -1,0 +1,89 @@
+#letter [hidden]{display:none!important}.envelope-scene{width:min(580px,95%);margin:70px auto 20px;text-align:center;perspective:1100px}.envelope-button{display:block;position:relative;width:100%;aspect-ratio:1.55;background:none;border:0;padding:0;isolation:isolate;filter:drop-shadow(0 16px 17px #87565b20);transition:transform .6s}.envelope-button:hover{transform:translateY(-4px)}.envelope-button:disabled{opacity:1;cursor:default}.envelope-back,.envelope-front,.envelope-flap,.envelope-paper{position:absolute;display:block;inset:0;border-radius:5px}.envelope-back{background:linear-gradient(145deg,#e5d5b8,#fff6e3);border:1px solid #d6bfa2}.envelope-front{z-index:3;background:linear-gradient(32deg,#f7ead3 0%,#fff9ec 49%,#eadbc1 50%,#fff5e5 100%);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);border-bottom:1px solid #d6bfa2}.envelope-flap{z-index:4;background:linear-gradient(170deg,#fffaf0,#ead9bb);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:50% 0;backface-visibility:visible}.envelope-paper{inset:9% 8% 5%;background:#fffaf0 url('ivory-paper-texture.svg');border:1px solid #e4d4ba;z-index:2;padding:22px;text-align:left;color:#a86c7d;font:30px var(--calligraphy);transform-origin:50% 100%}.wax-seal{position:absolute;z-index:5;left:41%;top:36%;width:18%;height:auto;filter:drop-shadow(0 3px 2px #8c4f6130)}.envelope-caption{margin:30px auto 0;color:#8a6270;font-size:24px}.letter-controls{text-align:center;min-height:48px;margin:5px auto}.revealed-letter{background:#fff8e9 url('ivory-paper-texture.svg');box-shadow:0 16px 45px #94667424,inset 0 0 30px #ead6b522}.letter-ready .revealed-letter{animation:stationery-settle 1s ease both}#letterText{position:relative}.letter-reserve{visibility:hidden;display:block}.letter-ink{position:absolute;inset:0;white-space:pre-wrap}.envelope-opening .wax-seal{animation:seal-release .8s ease both}.envelope-opening .envelope-flap{animation:flap-open 1.2s .45s ease-in-out both}.envelope-opening .envelope-paper{animation:paper-emerge 2s 1.2s ease-in-out both}.envelope-opening .envelope-front,.envelope-opening .envelope-back{animation:envelope-away 1s 2.2s ease both}.envelope-opening .envelope-caption{transition:opacity .5s;opacity:0}
+@keyframes seal-release{40%{transform:rotate(-8deg) scale(1.05)}100%{transform:translateY(45px) rotate(15deg) scale(.85);opacity:0}}
+@keyframes flap-open{0%{transform:rotateX(0)}60%,100%{transform:rotateX(180deg);z-index:1}}
+@keyframes paper-emerge{0%{transform:translateY(0)}55%{transform:translateY(-58%);z-index:2}75%{transform:translateY(-55%) scaleY(1.2);z-index:6}100%{transform:translateY(-30%) scale(1.12,1.6);z-index:6;opacity:0}}
+@keyframes envelope-away{to{transform:translateY(28px);opacity:0}}
+@keyframes stationery-settle{from{opacity:0;transform:translateY(20px) rotateX(7deg)}to{opacity:1;transform:rotate(-.6deg)}}
+@media(max-width:650px){.envelope-scene{margin-top:55px;width:min(440px,100%)}.envelope-caption{font-size:21px}.envelope-paper{font-size:25px;padding:15px}}
+@media(prefers-reduced-motion:reduce){#letter *,#letter *:before{animation:none!important;transition:none!important}.envelope-button:hover{transform:none}}
+/* Photographic paper and poured-wax layers; original letter layout is preserved. */
+.envelope-button{aspect-ratio:1.55;perspective:1000px;filter:drop-shadow(0 12px 14px #73534420) drop-shadow(0 2px 2px #73534412)}
+.envelope-back{inset:2% 2%;border:0;background:#e9dfcc url('ivory-paper-texture.svg');box-shadow:inset 0 12px 25px #a08a6c22;border-radius:7px}
+.envelope-front,.envelope-flap{background:url('luxury-ivory-envelope.png') center/100% 100% no-repeat;border:0;border-radius:0}
+.envelope-front{clip-path:polygon(0 0,2% 8%,5% 16%,47% 76%,50% 79%,53% 76%,95% 16%,98% 8%,100% 0,100% 100%,0 100%)}
+.envelope-flap{clip-path:polygon(0 0,100% 0,98% 8%,95% 16%,53% 76%,50% 79%,47% 76%,5% 16%,2% 8%);transform-origin:50% 2%;filter:drop-shadow(0 1px 1px #8b735022)}
+.envelope-paper{inset:8% 7% 6%;border-radius:3px;background:#fffaf0 url('ivory-paper-texture.svg');box-shadow:0 2px 5px #88705415}
+.wax-seal{left:40%;top:59%;width:20%;aspect-ratio:1;filter:drop-shadow(0 2px 2px #8e596138);pointer-events:none}
+.wax-half{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.wax-left{clip-path:polygon(0 0,52% 0,48% 26%,54% 45%,48% 62%,52% 80%,48% 100%,0 100%)}
+.wax-right{clip-path:polygon(52% 0,100% 0,100% 100%,48% 100%,52% 80%,48% 62%,54% 45%,48% 26%)}
+.envelope-opening .wax-seal{animation:none}.envelope-opening .wax-left{animation:wax-part-left .85s ease-in-out both}.envelope-opening .wax-right{animation:wax-part-right .85s ease-in-out both}
+.envelope-opening .envelope-flap{animation:luxury-flap-open 1.4s .5s cubic-bezier(.3,.1,.25,1) both}
+@keyframes wax-part-left{0%,20%{transform:none;opacity:1}55%{transform:translate(-2px,1px) rotate(-3deg);opacity:1}100%{transform:translate(-7px,18px) rotate(-8deg);opacity:0}}
+@keyframes wax-part-right{0%,20%{transform:none;opacity:1}55%{transform:translate(2px,1px) rotate(3deg);opacity:1}100%{transform:translate(7px,18px) rotate(8deg);opacity:0}}
+@keyframes luxury-flap-open{0%{transform:rotateX(0);z-index:4}49%{z-index:4}50%,100%{z-index:1}100%{transform:rotateX(165deg)}}
+@media(prefers-reduced-motion:reduce){.envelope-opening .wax-half,.envelope-opening .envelope-flap{animation:none!important}}
+/* Reference-matched envelope only. Shared artwork keeps body/flap material aligned. */
+.envelope-front,.envelope-flap{inset:6% 0;background-image:url('rose-embossed-envelope.png')}
+.envelope-back{inset:10% 3%}
+.envelope-front{clip-path:polygon(0 0,3% 6%,6% 17%,13% 28%,23% 40%,34% 51%,44% 60%,50% 63%,56% 60%,66% 51%,77% 40%,87% 28%,94% 17%,97% 6%,100% 0,100% 100%,0 100%)}
+.envelope-flap{clip-path:polygon(0 0,100% 0,97% 6%,94% 17%,87% 28%,77% 40%,66% 51%,56% 60%,50% 63%,44% 60%,34% 51%,23% 40%,13% 28%,6% 17%,3% 6%);transform-origin:50% 5%}
+.envelope-ribbon{position:absolute;left:3%;top:38%;width:94%;aspect-ratio:2;z-index:5;pointer-events:none;filter:drop-shadow(0 3px 2px #77535c25)}
+.ribbon-half{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.ribbon-left{clip-path:inset(0 50% 0 0);transform-origin:50% 38%}.ribbon-right{clip-path:inset(0 0 0 50%);transform-origin:50% 38%}
+.wax-seal{z-index:6;left:40%;top:44%;width:20%}
+.envelope-opening .ribbon-left{animation:ribbon-untie-left 1.4s ease-in-out both}.envelope-opening .ribbon-right{animation:ribbon-untie-right 1.4s ease-in-out both}
+.envelope-opening .wax-left,.envelope-opening .wax-right{animation-delay:1.15s}
+.envelope-opening .envelope-flap{animation-delay:1.8s;animation-duration:1.3s}
+.envelope-opening .envelope-paper{animation-delay:2.65s;animation-duration:2.15s}
+.envelope-opening .envelope-front,.envelope-opening .envelope-back{animation-delay:3.8s}
+@keyframes ribbon-untie-left{0%{transform:none;opacity:1}40%{transform:translate(-9px,3px) rotate(-4deg);opacity:1}70%{opacity:.7}100%{transform:translate(-35px,55px) rotate(-14deg);opacity:0}}
+@keyframes ribbon-untie-right{0%{transform:none;opacity:1}40%{transform:translate(9px,3px) rotate(4deg);opacity:1}70%{opacity:.7}100%{transform:translate(35px,55px) rotate(14deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.envelope-opening .ribbon-half{animation:none!important}}
+/* Pinyon typography is scoped exclusively to the original love-letter page. */
+#letter #fullLetter{max-width:740px;font-family:'Pinyon Script','Segoe Script',cursive;font-size:40px;font-weight:400;line-height:1.6;color:#241F21;padding:clamp(24px,4vw,44px)}
+#letter .letter-greeting,#letter .envelope-paper>span{font-family:'Pinyon Script','Segoe Script',cursive;font-size:46px;font-weight:400;line-height:1.6;color:#241F21}
+#letter #signature{font-family:'Pinyon Script','Segoe Script',cursive;font-size:52px;font-weight:400;line-height:1.6;color:#241F21}
+@media(max-width:650px){#letter #fullLetter{font-size:clamp(27px,5.5vw,34px);padding:26px 24px}#letter .letter-greeting,#letter .envelope-paper>span{font-size:clamp(32px,6.5vw,40px)}#letter #signature{font-size:clamp(36px,7.5vw,46px)}}
+/* Burgundy satin is attached only to the revealed stationery. */
+#letter #fullLetter{--corner-ribbon:clamp(76px,18vw,136px);--corner-bow:clamp(74px,16vw,128px);padding-top:clamp(54px,7vw,64px)}
+#fullLetter .letter-corner-trim{position:absolute;inset:-2px;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:2}
+#fullLetter .letter-red-ribbon{position:absolute;width:var(--corner-ribbon);height:auto;pointer-events:none;filter:drop-shadow(-1px 2px 2px #4b0c252b)}
+#fullLetter .letter-red-ribbon.top-right{top:-3px;right:-3px}
+#fullLetter .letter-red-ribbon.bottom-left{bottom:-3px;left:-3px;transform:rotate(180deg)}
+#fullLetter .letter-red-bow{position:absolute;width:var(--corner-bow);height:auto;bottom:-7mm;left:-7px;z-index:3;pointer-events:none;filter:drop-shadow(0 3px 2px #4b0c252b)}
+#letter #fullLetter #signature{min-height:var(--corner-bow);padding-left:calc(var(--corner-bow) - 20px);display:flex;align-items:center;justify-content:flex-end;position:relative}
+#letter #fullLetter .letter-greeting{display:inline-block;max-width:calc(100% - var(--corner-ribbon) + 20px)}
+@media(max-width:650px){#letter #fullLetter{--corner-ribbon:clamp(70px,18vw,110px);--corner-bow:clamp(70px,18vw,105px);padding-top:50px}#letter #fullLetter #signature{padding-left:calc(var(--corner-bow) - 18px)}}
+
+/* Raise the revealed paper and keep its skip control directly below it. */
+#letter.letter-ready #fullLetter{margin-top:calc(24px - 1.5cm)}
+#letter .letter-controls:has(#skipLetter[hidden]){display:none}
+#letter.letter-ready .letter-controls{margin:14px auto 0}
+/* Slightly lift only the letter-page heading. */
+#letter > .page-content > h2{position:relative;top:-42px}
+/* Trim 3mm from the revealed paper's bottom whitespace. */
+#letter #fullLetter{padding-bottom:calc(clamp(24px,4vw,44px) - 3mm)}
+@media(max-width:650px){#letter #fullLetter{padding-bottom:calc(26px - 3mm)}}
+
+/* Closed-envelope fix: the letter paper sits fully inside the envelope artwork.
+   Stacking (bottom to top): back, paper (z2), front (z3), flap (z4), ribbon (z5), wax seal (z6).
+   The artwork spans about 10.5%-89.8% of the envelope height and 2.9%-97.1% of its width, so the paper stays inside those bounds. */
+.envelope-paper{inset:14% 9% 13%}
+
+#letterMute {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #d998ab;
+  border-radius: 50%;
+  background: #fff6f1;
+  color: #964660;
+  box-shadow: 0 3px 12px #71434f1a;
+}
+#letterMute .mute-cross, #letterMute[aria-pressed="true"] .sound-waves {display:none}
+#letterMute[aria-pressed="true"] .mute-cross {display:inline}
